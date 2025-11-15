@@ -1,0 +1,31 @@
+This is the nanoGPT codebase - a minimalist implementation of GPT for training language models.
+
+The repository contains several key files:
+- train.py: The main training loop (~300 lines)
+- model.py: The GPT model definition (~300 lines)
+- sample.py: For generating text from trained models
+- prepare.py scripts: Convert text data into training format
+
+You can train on any text data you want! Just put your text in an input.txt file and run prepare.py.
+
+The model learns patterns character by character. It doesn't understand words or grammar rules - it just learns statistical patterns from your text.
+
+For example, if you train on Shakespeare, it learns that after "DUKE" often comes a colon and then dialogue. If you train on your own writing, it will mimic your style!
+
+The simplest workflow is:
+1. Create a plain text file with your data
+2. Run the prepare script to convert it to binary format
+3. Train the model with train.py
+4. Sample new text with sample.py
+
+You can include anything: blog posts, code, emails, stories, technical documentation - whatever you want the model to learn from!
+
+The more data you have, the better. The Shakespeare dataset is about 1MB of text. If you have less, the model might overfit (memorize rather than learn patterns).
+
+Try experimenting with different hyperparameters:
+- n_layer: number of transformer layers
+- n_embd: embedding dimension
+- block_size: context window size
+- learning_rate: how fast the model learns
+
+Have fun training your own GPT!
